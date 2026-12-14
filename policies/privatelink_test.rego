@@ -3,9 +3,12 @@ import rego.v1
 
 good_tags(env) := {"ManagedBy": "devotica-terraform", "Module": "terraform-aws-privatelink", "Environment": env, "Project": "p", "Owner": "o", "CostCenter": "c"}
 
+# Shallow override: a key in `extra` replaces the base value entirely.
+override(base, extra) := object.union(object.remove(base, object.keys(extra)), extra)
+
 service(env, overrides) := {
 	"address": "module.pl.aws_vpc_endpoint_service.this[0]", "type": "aws_vpc_endpoint_service", "mode": "managed",
-	"change": {"after": object.union({"acceptance_required": true, "tags": good_tags(env)}, overrides)},
+	"change": {"after": override({"acceptance_required": true, "tags": good_tags(env)}, overrides)},
 }
 
 principal(arn) := {
@@ -18,12 +21,12 @@ notification := {"address": "module.pl.aws_vpc_endpoint_connection_notification.
 
 endpoint(overrides) := {
 	"address": "module.pl.aws_vpc_endpoint.this[0]", "type": "aws_vpc_endpoint", "mode": "managed",
-	"change": {"after": object.union({"vpc_endpoint_type": "Interface", "private_dns_enabled": true, "tags": good_tags("prod")}, overrides)},
+	"change": {"after": override({"vpc_endpoint_type": "Interface", "private_dns_enabled": true, "tags": good_tags("prod")}, overrides)},
 }
 
 security_group(overrides) := {
 	"address": "module.pl.aws_security_group.consumer[0]", "type": "aws_security_group", "mode": "managed",
-	"change": {"after": object.union({"tags": good_tags("prod")}, overrides)},
+	"change": {"after": override({"tags": good_tags("prod")}, overrides)},
 }
 
 compliant := {"resource_changes": [service("prod", {}), principal("arn:aws:iam::111122223333:root"), notification, endpoint({}), security_group({})]}
