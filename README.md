@@ -180,20 +180,20 @@ The OPA policies in [`policies/`](policies) run in this repository's CI against 
 ## Requirements
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.44, < 7.0 |
 
 ## Providers
 
 | Name | Version |
-| ---- | ------- |
+|------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
 
 ## Resources
 
 | Name | Type |
-| ---- | ---- |
+|------|------|
 | [aws_cloudwatch_metric_alarm.consumer_packets_dropped](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
 | [aws_cloudwatch_metric_alarm.no_active_endpoints](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
 | [aws_cloudwatch_metric_alarm.rst_packets](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
@@ -208,7 +208,7 @@ The OPA policies in [`policies/`](policies) run in this repository's CI against 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_name"></a> [name](#input\_name) | Base name for all resources created by this module (endpoint service, endpoint,<br/>security group, alarms). 1-40 characters: lowercase letters, digits and hyphens,<br/>not starting or ending with a hyphen.<br/><br/>[Devotica recommendation: service name plus environment, e.g. "payments-api-prod"] | `string` | n/a | yes |
 | <a name="input_acceptance_required"></a> [acceptance\_required](#input\_acceptance\_required) | Whether each new consumer connection must be approved by the provider before<br/>traffic flows. Must be set explicitly whenever the provider side is created —<br/>there is no default, and the plan fails if it is left unset.<br/><br/>Options:<br/>  true  — Manual approval of every connection request.<br/>          [Devotica recommendation for external sharing: other companies,<br/>           customers, or accounts outside your control]<br/>  false — Requests from principals in allowed\_principals are accepted<br/>          automatically. Only for trusted intra-organization automation.<br/>          WARNING: every listed principal can connect immediately.<br/><br/>PCI-DSS 1.3.1: Restrict network access to only authorised systems. | `bool` | `null` | no |
 | <a name="input_alarm_sns_topic_arn"></a> [alarm\_sns\_topic\_arn](#input\_alarm\_sns\_topic\_arn) | SNS topic for CloudWatch alarms. When set, the module creates alarms from AWS<br/>PrivateLink's own metrics:<br/>- Provider: no connected endpoints (EndpointsCount), RST packets sent (RstPacketsSent)<br/>- Consumer: packets dropped at the endpoint (PacketsDropped)<br/><br/>[Devotica recommendation: always set for production on both sides]<br/>PCI-DSS 10.4.1.1: Automated mechanisms to review logs and security events.<br/>Cost: Standard CloudWatch alarm charges; the metrics themselves are free. | `string` | `null` | no |
@@ -230,7 +230,7 @@ The OPA policies in [`policies/`](policies) run in this repository's CI against 
 ## Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_acceptance_required"></a> [acceptance\_required](#output\_acceptance\_required) | Whether new consumer connections require manual acceptance. |
 | <a name="output_alarm_arns"></a> [alarm\_arns](#output\_alarm\_arns) | Map of alarm name to ARN for all CloudWatch alarms created by this module. Empty map when no alarms are created. |
 | <a name="output_base_endpoint_dns_names"></a> [base\_endpoint\_dns\_names](#output\_base\_endpoint\_dns\_names) | Base DNS names of the endpoint service. Consumers can use these until private DNS is verified. |
