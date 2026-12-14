@@ -1,0 +1,18 @@
+# Terraform working directories and state
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Plan artifacts (policy.yml writes tfplan.binary / tfplan.json)
+*.tfplan
+tfplan.binary
+tfplan.json
+
+# Variable files can hold environment-specific values
+*.tfvars
+!*.tfvars.example
+
+.DS_Store
+
+# .terraform.lock.hcl is tracked, as in the other Devotica modules.

@@ -1,0 +1,20 @@
+# CODEOWNERS for terraform-aws-privatelink
+#
+# This module defines who can reach a service across account boundaries
+# (endpoint service principals and acceptance) and how consumers attach to it
+# (interface endpoints and their security group). Changes here shape the
+# network perimeter of every provider and consumer.
+
+# Default: every change requires both teams to approve.
+*                          @devotica-labs/cloud-leads @devotica-labs/security
+
+# Security-primary: anything that touches principals, acceptance, the
+# endpoint security group or the policy gate.
+/main.tf                   @devotica-labs/security @devotica-labs/cloud-leads
+/data.tf                   @devotica-labs/security @devotica-labs/cloud-leads
+/variables.tf              @devotica-labs/security @devotica-labs/cloud-leads
+/policies/                 @devotica-labs/security @devotica-labs/cloud-leads
+
+# CI/CD pipelines.
+/.github/                  @devotica-labs/cloud-leads @devotica-labs/security
+/.github/workflows/        @devotica-labs/cloud-leads @devotica-labs/security
