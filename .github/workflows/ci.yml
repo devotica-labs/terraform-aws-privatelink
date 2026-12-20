@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: devotica-labs/terraform-shared-config/.github/workflows/terraform-module-ci.yml@5c119a030b1c0a9333d9c937ab64c3952ad3072a # v1 as of 2026-11-12
+    uses: devotica-labs/terraform-shared-config/.github/workflows/terraform-module-ci.yml@40470bf0de011e13a069f865aa531228802e8b48 # TEST: shared-config 40470bf
     permissions:
       # The shared terraform-docs job declares contents: write; a reusable workflow
       # cannot be granted less than its jobs request.
@@ -37,6 +37,7 @@ jobs:
       terraform-docs-auto-update: true
       examples-build-targets: '["basic","complete","provider","consumer","ci"]'
       conftest-plan-from: "examples/ci"
+      run-policy-tests: true
     secrets:
       INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
 
