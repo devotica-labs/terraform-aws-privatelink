@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: devotica-labs/terraform-shared-config/.github/workflows/terraform-module-ci.yml@5c119a030b1c0a9333d9c937ab64c3952ad3072a # v1 as of 2026-11-12
+    uses: devotica-labs/terraform-shared-config/.github/workflows/terraform-module-ci.yml@7a46f2c58cf13af77b93643db905930bb91dfdf5 # v1 as of 2026-11-12
     permissions:
       # The shared terraform-docs job declares contents: write; a reusable workflow
       # cannot be granted less than its jobs request.
